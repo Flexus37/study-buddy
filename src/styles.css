@@ -53,6 +53,14 @@ button {
   cursor: pointer;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(20, 125, 116, 0.24);
+  outline-offset: 3px;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -154,7 +162,7 @@ a {
 }
 
 .main-nav {
-  gap: 18px;
+  gap: 20px;
   color: #344054;
   font-size: 0.95rem;
   font-weight: 650;
@@ -194,6 +202,9 @@ a {
 
 .nav-cta {
   border: 0;
+  min-width: 196px;
+  padding-right: 24px;
+  padding-left: 24px;
   white-space: nowrap;
 }
 
@@ -322,16 +333,72 @@ h3 {
 .phone-stage {
   position: relative;
   display: grid;
-  min-height: 530px;
+  min-height: 520px;
   place-items: center;
 }
 
 .phone-glow {
   position: absolute;
-  width: min(440px, 78vw);
-  height: min(440px, 78vw);
+  width: min(400px, 76vw);
+  height: min(400px, 76vw);
   background: radial-gradient(circle, rgba(20, 125, 116, 0.2), transparent 68%);
   filter: blur(4px);
+}
+
+.iphone-mockup {
+  position: relative;
+  width: min(330px, 78vw);
+  aspect-ratio: 0.49;
+  filter: drop-shadow(0 28px 48px rgba(23, 32, 42, 0.18));
+  transform: rotate(1deg);
+  transition:
+    transform 220ms ease,
+    filter 220ms ease;
+}
+
+.iphone-mockup:hover {
+  filter: drop-shadow(0 34px 56px rgba(23, 32, 42, 0.22));
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.iphone-mockup img {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.mockup-screen {
+  position: absolute;
+  z-index: 3;
+  inset: 6.8% 8.4% 6.4% 8.4%;
+  display: flex;
+  padding: 16.5% 5.8% 6.5%;
+  overflow: hidden;
+  flex-direction: column;
+  background: transparent;
+  border-radius: 9.5% / 4.8%;
+}
+
+.mockup-screen .app-topbar {
+  margin-bottom: 10px;
+  font-size: 0.68rem;
+}
+
+.mockup-screen .app-card span {
+  font-size: 0.78rem;
+}
+
+.mockup-screen .app-card strong {
+  font-size: 0.95rem;
+}
+
+.mockup-screen .app-card small {
+  margin-top: 6px;
+  font-size: 0.72rem;
 }
 
 .phone {
@@ -389,7 +456,7 @@ h3 {
 }
 
 .app-card {
-  padding: 16px;
+  padding: 13px;
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -417,9 +484,9 @@ h3 {
 
 .progress-ring {
   display: grid;
-  width: 148px;
-  height: 148px;
-  margin: 28px auto;
+  width: 118px;
+  height: 118px;
+  margin: 22px auto;
   background:
     radial-gradient(circle at center, #ffffff 56%, transparent 58%),
     conic-gradient(var(--primary) 0 75%, #dce6e0 75% 100%);
@@ -429,18 +496,18 @@ h3 {
 
 .progress-ring span {
   color: var(--primary-dark);
-  font-size: 1.65rem;
+  font-size: 1.4rem;
   font-weight: 900;
 }
 
 .task-list {
   display: grid;
-  gap: 12px;
+  gap: 9px;
 }
 
 .task {
   display: grid;
-  padding: 12px;
+  padding: 10px;
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -458,19 +525,19 @@ h3 {
 .task p {
   margin: 0;
   color: var(--ink);
-  font-size: 0.93rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
 .task b {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
 }
 
 .app-tabbar {
   display: grid;
-  margin-top: 16px;
-  padding: 8px;
+  margin-top: 12px;
+  padding: 6px;
   background: #f1f6f5;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -479,11 +546,11 @@ h3 {
 }
 
 .app-tabbar span {
-  padding: 8px 4px;
+  padding: 7px 3px;
   color: #667085;
   text-align: center;
   border-radius: 6px;
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   font-weight: 850;
 }
 
@@ -528,6 +595,7 @@ h3 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 
 .feature-card,
@@ -543,16 +611,44 @@ h3 {
 
 .feature-card {
   overflow: hidden;
+  align-self: start;
+  min-height: 112px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(20, 125, 116, 0.28);
+  box-shadow: 0 18px 42px rgba(23, 32, 42, 0.09);
+  transform: translateY(-3px);
+}
+
+.feature-card--open {
+  border-color: rgba(20, 125, 116, 0.34);
+  background:
+    linear-gradient(180deg, rgba(223, 242, 237, 0.52), rgba(255, 255, 255, 0.92) 58%),
+    #ffffff;
 }
 
 .feature-card__button {
   width: 100%;
   gap: 14px;
-  padding: 18px;
+  padding: 20px 22px;
   color: var(--ink);
   text-align: left;
   background: transparent;
   border: 0;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.feature-card--open .feature-card__button {
+  border-color: rgba(20, 125, 116, 0.12);
 }
 
 .feature-card__button strong,
@@ -570,6 +666,12 @@ h3 {
   margin-left: auto;
   color: var(--primary);
   font-size: 1.4rem;
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.feature-card--open .feature-card__button b {
+  transform: rotate(180deg);
 }
 
 .feature-card__icon {
@@ -584,7 +686,31 @@ h3 {
 }
 
 .feature-card__details {
-  padding: 0 18px 18px 74px;
+  max-height: 0;
+  padding: 0 22px 0 78px;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 320ms ease,
+    padding-top 320ms ease,
+    padding-bottom 320ms ease,
+    opacity 220ms ease;
+}
+
+.feature-card--open .feature-card__details {
+  max-height: 430px;
+  padding-top: 18px;
+  padding-bottom: 22px;
+  opacity: 1;
+}
+
+.feature-card__details-inner {
+  transform: translateY(-4px);
+  transition: transform 260ms ease;
+}
+
+.feature-card--open .feature-card__details-inner {
+  transform: translateY(0);
 }
 
 .feature-card__details p {
@@ -613,6 +739,7 @@ h3 {
   background: transparent;
   border: 0;
   font-weight: 800;
+  line-height: 1.2;
 }
 
 .benefits-grid,
@@ -658,10 +785,25 @@ h3 {
 
 .review-card {
   display: flex;
-  min-height: 280px;
-  padding: 22px;
+  min-height: 330px;
+  padding: 26px;
   flex-direction: column;
   color: var(--ink);
+  justify-content: space-between;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.review-card:hover {
+  box-shadow: 0 24px 46px rgba(0, 0, 0, 0.14);
+  transform: translateY(-4px);
+}
+
+.review-card__top,
+.review-card__bottom {
+  display: grid;
+  justify-items: start;
 }
 
 .review-card span {
@@ -682,14 +824,19 @@ h3 {
 
 .review-card em {
   display: block;
-  margin-top: 14px;
   color: var(--primary-dark);
   font-style: normal;
   font-weight: 850;
 }
 
+.review-card button {
+  justify-self: start;
+  margin-top: 14px;
+  text-align: left;
+}
+
 .review-card strong {
-  margin-top: auto;
+  margin-top: 22px;
 }
 
 .partner-strip {
@@ -806,11 +953,21 @@ h3 {
 
 .faq-list {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .faq-item {
   overflow: hidden;
+  transition:
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.faq-item:hover {
+  border-color: rgba(20, 125, 116, 0.28);
+  box-shadow: 0 18px 42px rgba(23, 32, 42, 0.08);
+  transform: translateY(-2px);
 }
 
 .faq-item button {
@@ -836,6 +993,23 @@ h3 {
   margin: 0;
   padding: 0 20px 18px;
   color: var(--muted);
+}
+
+.faq-item__answer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-top: 1px solid transparent;
+  transition:
+    max-height 300ms ease,
+    opacity 220ms ease,
+    border-color 220ms ease;
+}
+
+.faq-item button[aria-expanded="true"] + .faq-item__answer {
+  max-height: 260px;
+  opacity: 1;
+  border-color: rgba(20, 125, 116, 0.18);
 }
 
 .form-success {
@@ -908,11 +1082,23 @@ h3 {
 .site-footer div {
   flex-wrap: wrap;
   justify-content: flex-end;
+  align-items: center;
   gap: 16px;
 }
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer a,
+.site-footer button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.site-footer button {
+  margin-top: 0;
 }
 
 .modal {
@@ -950,15 +1136,25 @@ h3 {
   position: absolute;
   top: 14px;
   right: 14px;
-  display: grid;
+  display: flex;
   width: 38px;
   height: 38px;
   color: var(--ink);
   background: #f4f6f8;
   border: 0;
   border-radius: var(--radius);
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  line-height: 1;
+}
+
+.modal__close::before {
+  content: "×";
+  display: block;
   font-size: 1.7rem;
+  line-height: 1;
+  transform: translateY(-1px);
 }
 
 .download-options {
@@ -1008,23 +1204,26 @@ h3 {
 }
 
 .reveal {
-  animation: reveal-up 720ms ease both;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 560ms ease,
+    transform 560ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feature-card.reveal.is-visible:hover,
+.benefit-card.reveal.is-visible:hover,
+.review-card.reveal.is-visible:hover {
+  transform: translateY(-4px);
 }
 
 .reveal--late {
-  animation-delay: 120ms;
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  transition-delay: 120ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1035,6 +1234,11 @@ h3 {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -1070,6 +1274,7 @@ h3 {
 
   .nav-cta {
     width: 100%;
+    min-width: 0;
   }
 
   .hero,
@@ -1147,6 +1352,10 @@ h3 {
     min-height: 540px;
   }
 
+  .iphone-mockup {
+    width: min(300px, 86vw);
+  }
+
   .features-grid,
   .benefits-grid,
   .reviews-grid,
@@ -1154,8 +1363,16 @@ h3 {
     grid-template-columns: 1fr;
   }
 
+  .feature-card__button {
+    padding: 18px;
+  }
+
   .feature-card__details {
     padding-left: 18px;
+  }
+
+  .feature-card--open .feature-card__details {
+    padding-right: 18px;
   }
 
   .site-footer {
